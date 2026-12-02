@@ -21,18 +21,18 @@ export default function RoomsList({
   eventsProp = [],
   whenRoomClick,
 }: RoomListProps) {
-  const [showModal, setShowModal] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState<null | EventType>(null);
+  const [showModal, setShowModal] = useState<boolean>(false);
+  const [selectedEvent, setSelectedEvent] = useState<null | string>(null);
   const router = useRouter();
 
   // Passing 'null' for room initially because the hook needs a room object, but here we are managing a LIST of rooms.
 
   const { deleteEventTwo } = useEvents(null, "rooms");
 
-  const handleAddClick = (room: EventType) => {
+  const handleAddClick2 = (id: string) => {
     setShowModal(true);
-    setSelectedEvent(room);
-  };
+    setSelectedEvent(id)
+  }
 
   const handleModalClose = (shouldRefresh: boolean) => {
     if (shouldRefresh) {}
@@ -41,12 +41,16 @@ export default function RoomsList({
   };
 
   const handleEditAction = () => {
-    const id = selectedEvent?._id;
-    router.push(`/events/${id}/edit`);
+    if (!selectedEvent || selectedEvent) return; 
+    router.push(`/events/${selectedEvent}/edit`);
   };
 
+  const handleEditAction2 = () => {
+    router.push(`/events/${selectedEvent}/edit`);
+  }
+
   const handleDeleteAction = async () => {
-    const id = selectedEvent?._id;
+    const id = selectedEvent;
 
     if (window.confirm("Are you sure you want to delete this topic?")) {
       try {
@@ -62,7 +66,8 @@ export default function RoomsList({
   };
 
   const handleOnView = () => {
-    router.push(`/events/${selectedEvent?._id}`);
+    if (!selectedEvent || !selectedEvent) return; // error handling if no id
+    router.push(`/events/${selectedEvent}`);
   };
 
   return (
@@ -86,7 +91,7 @@ export default function RoomsList({
             />
             <button
               className="dashboard-bottom-test"
-              onClick={() => handleAddClick(event)}
+              onClick={() => handleAddClick2(event._id)}
             >
               <Image
                 src="/images/fn-settings-6.png"

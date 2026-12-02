@@ -1,18 +1,25 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ChangeEvent, KeyboardEvent } from "react";
 
-export default function InputField({ whenInput = () => {} } = {}) {
-  const [value, setValue] = useState("");
-  const textAreaReference = useRef(null);
+interface InputFieldProps {
+  whenInput?: (value: string) => void;
+}
+
+export default function InputField({ whenInput = () => {} }: InputFieldProps) {
+  const [value, setValue] = useState<string>("");
+  const textAreaReference = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
-    textAreaReference.current.style.height = "auto";
-    textAreaReference.current.style.height =
-      textAreaReference.current.scrollHeight + "px";
+    if (textAreaReference.current) {
+      textAreaReference.current.style.height = "auto";
+      textAreaReference.current.style.height =
+        textAreaReference.current.scrollHeight + "px";
+    }
   }, [value]);
 
-  function handleChange(e) {
-    setValue(e.target.value);
-    whenInput(value);
+  function handleChange(e: ChangeEvent<HTMLTextAreaElement> | KeyboardEvent<HTMLTextAreaElement>) {
+    const newValue = (e.target as HTMLTextAreaElement).value;
+    setValue(newValue);
+    whenInput(newValue);
   }
 
   return (
@@ -24,7 +31,7 @@ export default function InputField({ whenInput = () => {} } = {}) {
           value={value}
           onChange={handleChange}
           onKeyUp={handleChange}
-          rows="1"
+          rows={1}
           ref={textAreaReference}
         ></textarea>
       </div>

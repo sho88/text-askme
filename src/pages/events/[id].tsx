@@ -52,7 +52,7 @@ export function EventSingleComponent({ room, session }) {
   const { questions, createQuestionApi, deleteQuestionApi, updateQuestionApi } =
     useRoom(room);
 
-  const [selectedQuestionId, setSelectedQuestionId] = useState(null);
+  const [selectedQuestionId, setSelectedQuestionId] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [user, setUser] = useState(session?.user || null);
 

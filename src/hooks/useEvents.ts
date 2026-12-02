@@ -2,8 +2,12 @@
 
 import { useEffect, useState } from "react";
 
+type makingSureArray = {
+
+}
+
 export const useEvents = (event, collection, id?: string, user?: any) => {
-  const [events, setEvents] = useState([]);
+  const [events, setEvents] = useState<any[] | any>([]);
   const [error, setError] = useState(false);
   // optional loading state in thought
 
@@ -46,12 +50,12 @@ export const useEvents = (event, collection, id?: string, user?: any) => {
         throw new Error("Res is not okay. Operation failed.");
       }
       const data = await res.json();
-      const actualData = (previous) => {
+      const actualData = (previous: any[]) => {
         const finalData = [...previous, data];
         return finalData;
       };
-
-      setEvents(theData);
+      
+      setEvents(actualData);
     } catch (err) {
       console.error(err.message);
       setError(true);

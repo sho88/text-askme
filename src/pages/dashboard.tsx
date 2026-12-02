@@ -10,11 +10,19 @@ import { auth0 } from "@/lib/auth0";
 import GuestHeader from "@/components/header/GuestHeader";
 import ReduceBrowserSize from "./reduce-browsing-size";
 
+interface Room {
+  _id: string;
+  title?: string;
+  description?: string;
+}
+
 export const getServerSideProps = async (context) => {
   const { req, res } = context;
 
   try {
-    const theSession = await auth0.getSession(req, res);
+    // Pass only 'req' instead of both 'req, res'
+    const theSession = await auth0.getSession(req); 
+    
     return {
       props: {
         session: theSession || null,
@@ -38,16 +46,19 @@ export default function DashboardPageComponent({ session }) {
   }, [session]);
 
   const filteredRooms = useMemo(() => {
-    const reverseOrder = [...events].reverse();
+    // Ensure events is treated as an array to prevent crashes if it's undefined
+    const list = Array.isArray(events) ? [...events] : [];
+    const reverseOrder = list.reverse();
 
     if (term.trim().length < 1) {
       return reverseOrder;
     } else {
-      return reverseOrder.filter((room) => {
-        return (
-          room.description?.toLowerCase().includes(term.toLowerCase()) ||
-          room.title?.toLowerCase().includes(term.toLowerCase())
-        );
+      return reverseOrder.filter((room: Room) => {
+        const searchTerm = term.toLowerCase();
+        const hasDescription = room.description?.toLowerCase().includes(searchTerm);
+        const hasTitle = room.title?.toLowerCase().includes(searchTerm);
+      
+        return Boolean(hasDescription || hasTitle);
       });
     }
   }, [events, term]);
@@ -57,7 +68,7 @@ export default function DashboardPageComponent({ session }) {
   // else, filter events (that's shown in dashboard) by input term
 
   const handleInput = (input) => setTerm(input);
-  const handleRoomClick = (id) => router.push(`/events/${id}`);
+  const handleRoomClick = (id: string) => router.push(`/events/${id}`);
   const handlePractice = () => router.push("/practicePusher");
 
   return (

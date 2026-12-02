@@ -4,21 +4,21 @@ import { uploadImage } from "@/utils/storage";
 import useEvents from "@/hooks/useEvents";
 
 export const ModalComponent = ({ onModalClose }) => {
-  const [title, setTitle] = useState("");
+  const [title, setTitle] = useState<string>("");
   const [description, setDescription] = useState("");
   const [imageFile, setImageFile] = useState(null);
   const [loading, setLoading] = useState(false);
-  const fileInputRef = useRef(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { postingEventsFive } = useEvents(null, "rooms");
 
-  const handleImageChange = (e) => {
+  const handleImageChange = (e: any) => { // come back to this line
     const file = e.target.files[0];
     if (!file) return;
     setImageFile(file);
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: any) => { // come back to this line
     e.preventDefault();
     setLoading(true);
 
@@ -31,16 +31,16 @@ export const ModalComponent = ({ onModalClose }) => {
         );
       }
 
-      const newRoomData = {
+      const payload = {
         title,
         description,
         image: uploadResult.url,
         pin: Math.ceil(Math.random() * 1000000),
       };
 
-      await postingEventsFive(newRoomData);
+      await postingEventsFive(payload);
 
-      onModalClose(newRoomData);
+      onModalClose(payload);
     } catch (error) {
       console.error("Error creating data:", error.message);
       alert("Something went wrong. Please try again.");
@@ -82,7 +82,7 @@ export const ModalComponent = ({ onModalClose }) => {
           <button
             className="upload-button-style"
             type="button"
-            onClick={() => fileInputRef.current.click()}
+            onClick={() => fileInputRef.current?.click()}
             disabled={loading}
           >
             {imageFile ? "Image Uploaded ✅" : "Upload topic image* ⬆"}

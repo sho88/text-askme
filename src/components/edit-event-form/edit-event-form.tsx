@@ -100,6 +100,7 @@ export const EditEventForm = ({ initialData }) => {
 
           <div className="edit-page-input-replace-image">
             <Image
+              alt="image of edit tab"
               className="event__image"
               loading="lazy"
               src={image || "/images/placeholder.png"}

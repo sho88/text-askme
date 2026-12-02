@@ -22,7 +22,7 @@ export const usePusher = (room) => {
     };
 
     fetchingRooms();
-  }, [room._id]);
+  }, [room]);
 
   // for live pusher enabling
   useEffect(() => {

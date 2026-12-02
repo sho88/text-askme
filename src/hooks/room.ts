@@ -3,8 +3,8 @@
 import { add } from "date-fns";
 import { useEffect, useState } from "react";
 
-const useRoom = (room) => {
-  const [questions, setQuestions] = useState([]);
+const useRoom = (room: any) => { // come back to this...
+  const [questions, setQuestions] = useState<string[]>([]);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ const useRoom = (room) => {
       }
     };
     fetchingRoomsOne();
-  }, [room?._id]);
+  }, [room]);
 
   // createQuestionApi
   // add new data to prev
